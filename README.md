@@ -106,6 +106,48 @@ forge script \
     "$ORACLE_SIGNER_ADDRESS"
 ```
 
+## Live Mainnet Marketplace Zone
+
+The live Ethereum mainnet fulfiller-binding marketplace zone (`ENG-5427`) is
+committed as [`src/FabricaMarketplaceZoneV2.sol`](./src/FabricaMarketplaceZoneV2.sol)
+(contract name `FabricaMarketplaceZone`, kept alongside the legacy
+`src/FabricaMarketplaceZone.sol` without overwriting it).
+
+- **Network**: Ethereum Mainnet (`chainId: 1`)
+- **Contract address**: `0xbc543d00F9097e5F2413e00dFAd28E82b7Ba7d80`
+- **Deploy transaction**: `0xbfdb552a5e34e6560bb5f7f611bd207a2998d1068bd80c5b11e4d95a0b4efacc` (block `26313566`)
+- **Constructor argument (`oracleSigner`)**: `0x3fE51ba59dDA319d5Ac3Bf372993Ec0705dC62CB`
+- **On-chain deploy record**: [`broadcast/ENG-5427/1/run-onchain.json`](./broadcast/ENG-5427/1/run-onchain.json)
+- **Compiler & settings**: `solc 0.8.35+commit.47b9dedd` (matching the live CBOR
+  compiler tag; `0.8.37+commit.f401782d` emits identical CBOR-stripped
+  bytecode), optimizer enabled (`runs = 1`), `via_ir = false`,
+  `evm_version = "prague"`, `bytecode_hash = "ipfs"` (matches `[profile.default]`
+  in `foundry.toml`).
+
+### Reproducing the bytecode match
+
+```bash
+forge build --use 0.8.35
+python3 - <<'PY'
+import json, subprocess
+
+art = json.load(open("out/FabricaMarketplaceZoneV2.sol/FabricaMarketplaceZone.json"))
+cr = bytes.fromhex(art["bytecode"]["object"][2:])
+cbor_len = int.from_bytes(cr[-2:], "big")
+stripped = cr[: -(cbor_len + 2)]
+k = subprocess.check_output(["cast", "keccak", "0x" + stripped.hex()], text=True).strip()
+assert k == "0x0d27549db16c9bb3564949b94c5daf5585301cfb2c7e9121affebbad8a975596", k
+print("creation CBOR-stripped keccak256 MATCH:", k)
+PY
+```
+
+The CBOR-stripped creation bytecode (`0x0d27549db16c9bb3564949b94c5daf5585301cfb2c7e9121affebbad8a975596`,
+4,611 bytes) and CBOR-stripped runtime bytecode with immutables substituted
+(`0xd561656de2abfb7b9edc2c7a3da4d74f121b6ea8af3848a231f14fdec2a715e8`, 4,278
+bytes) match the live mainnet contract byte-for-byte. Only the trailing 51-byte
+CBOR metadata hash differs by checkout path because Foundry auto-remappings
+embed the absolute build directory path in compiler metadata.
+
 ## License
 
 [MIT](LICENSE)
