@@ -7,6 +7,8 @@ import {FabricaMarketplaceZone} from "../src/FabricaMarketplaceZoneV2.sol";
 /// @notice ENG-5427 mainnet zone deploy. The deployer key comes ONLY from the env var
 /// MAINNET_API_WALLET_PRIVATE_KEY (read with vm.envUint), so it never appears in argv.
 /// The constructor argument is fixed here, not passed on the command line.
+/// @dev Historical record of an EOA-signed mainnet deploy; new mainnet deploys follow the Safe
+/// multisig flow in DEPLOYMENT.md.
 contract Eng5427DeployZoneScript is Script {
     /// @dev The oracle signer of the live zone 0x35768a81a4360d1Ca453D9EC6eD50aB04ABfEb9b.
     address internal constant ORACLE_SIGNER = 0x3fE51ba59dDA319d5Ac3Bf372993Ec0705dC62CB;

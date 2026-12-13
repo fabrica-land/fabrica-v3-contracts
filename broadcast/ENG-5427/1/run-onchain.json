@@ -4,6 +4,8 @@
   "chainId": 1,
   "network": "ethereum-mainnet",
   "transactionHash": "0xbfdb552a5e34e6560bb5f7f611bd207a2998d1068bd80c5b11e4d95a0b4efacc",
+  "from": "0xc888f5e3dd4fbeb37f6e1ba6fa68c83ab0cf7b2c",
+  "nonce": 135,
   "blockNumber": 26313566,
   "blockHash": "0xd0faa3962fd83e60bf24ecc364708584149fd15606787307dd68dac4695d53e9",
   "contractName": "FabricaMarketplaceZone",

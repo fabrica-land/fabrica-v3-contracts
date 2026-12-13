@@ -112,6 +112,9 @@ The live Ethereum mainnet fulfiller-binding marketplace zone (`ENG-5427`) is
 committed as [`src/FabricaMarketplaceZoneV2.sol`](./src/FabricaMarketplaceZoneV2.sol)
 (contract name `FabricaMarketplaceZone`, kept alongside the legacy
 `src/FabricaMarketplaceZone.sol` without overwriting it).
+[`script/Eng5427DeployZone.s.sol`](./script/Eng5427DeployZone.s.sol) records that
+EOA-signed deploy; new mainnet deploys follow the Safe multisig flow in
+[`DEPLOYMENT.md`](./DEPLOYMENT.md).
 
 - **Network**: Ethereum Mainnet (`chainId: 1`)
 - **Contract address**: `0xbc543d00F9097e5F2413e00dFAd28E82b7Ba7d80`
