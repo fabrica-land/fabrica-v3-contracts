@@ -1,0 +1,40 @@
+{
+  "recordType": "onchain-reconstruction",
+  "note": "Reconstructed from Ethereum mainnet on-chain transaction and bytecode records (original local Foundry broadcast JSON was not retained).",
+  "chainId": 1,
+  "network": "ethereum-mainnet",
+  "transactionHash": "0xbfdb552a5e34e6560bb5f7f611bd207a2998d1068bd80c5b11e4d95a0b4efacc",
+  "from": "0xc888f5e3dd4fbeb37f6e1ba6fa68c83ab0cf7b2c",
+  "nonce": 135,
+  "blockNumber": 26313566,
+  "blockHash": "0xd0faa3962fd83e60bf24ecc364708584149fd15606787307dd68dac4695d53e9",
+  "contractName": "FabricaMarketplaceZone",
+  "sourcePath": "src/FabricaMarketplaceZoneV2.sol",
+  "contractAddress": "0xbc543d00F9097e5F2413e00dFAd28E82b7Ba7d80",
+  "constructorArgs": [
+    "0x3fE51ba59dDA319d5Ac3Bf372993Ec0705dC62CB"
+  ],
+  "constructorArgsEncoded": "0x0000000000000000000000003fe51ba59dda319d5ac3bf372993ec0705dc62cb",
+  "bytecode": {
+    "creationNoArgsLength": 4664,
+    "creationNoArgsKeccak256": "0x6e8100f957502817d72172af0380af58fd58d7bdb49a96813bd5e1ec1fe63abc",
+    "creationCborStrippedLength": 4611,
+    "creationCborStrippedKeccak256": "0x0d27549db16c9bb3564949b94c5daf5585301cfb2c7e9121affebbad8a975596",
+    "runtimeLength": 4331,
+    "runtimeFullKeccak256": "0x4808c0397fa2d713039ef6da68d1f2032d240971e5dbd060bb89c7666f9d63ce",
+    "runtimeCborStrippedLength": 4278,
+    "runtimeCborStrippedKeccak256": "0xd561656de2abfb7b9edc2c7a3da4d74f121b6ea8af3848a231f14fdec2a715e8",
+    "cborMetadataLength": 51,
+    "cborSolcVersion": "0.8.35"
+  },
+  "compiler": {
+    "solcVersion": "0.8.35+commit.47b9dedd",
+    "optimizer": {
+      "enabled": true,
+      "runs": 1
+    },
+    "viaIR": false,
+    "evmVersion": "prague",
+    "bytecodeHash": "ipfs"
+  }
+}
